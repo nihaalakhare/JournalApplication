@@ -1,0 +1,35 @@
+server:
+  servlet:
+    context-path: /softjournal
+
+spring:
+  application:
+    name: JournalApplication
+
+
+  profiles:
+    active: dev
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/journalapplicationdb
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  jackson:
+    time-zone: Asia/Kolkata
+
+sonar:
+  token: squ_9e0526b8d4ae0995467438fd5fe95dc44e2e5802
+
+
+
+
+
+
+  #spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
