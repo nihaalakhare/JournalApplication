@@ -1,6 +1,7 @@
 package com.trust.journalapplication.controllers;
 
 import com.trust.journalapplication.entities.JournalEntry;
+import io.swagger.v3.oas.annotations.Hidden;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -8,6 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Hidden
 @RestController
 @RequestMapping("/_journal")
 public class JournalEntryControllerV2 {

@@ -10,4 +10,6 @@ public interface UserRepository extends JpaRepository<User, String> {
     User findByUsername(String username);
 
     void deleteByUsername(String username);
+
+    User findByEmail(String email);
 }

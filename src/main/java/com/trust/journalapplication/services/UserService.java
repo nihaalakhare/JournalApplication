@@ -2,20 +2,25 @@ package com.trust.journalapplication.services;
 
 
 import com.trust.journalapplication.entities.User;
+import com.trust.journalapplication.repositories.UserImplRepository;
 import com.trust.journalapplication.repositories.UserRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Component
+@Service
 public class UserService {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private UserImplRepository userImplRepository;
 
     private static final PasswordEncoder encoder = new BCryptPasswordEncoder();
 
@@ -59,5 +64,9 @@ public class UserService {
 
     public User findUserByUsername(String username) {
         return userRepository.findByUsername(username);
+    }
+
+    public List<User> findUserforSentiment() {
+        return userImplRepository.findUsersForSentimentAnalysis();
     }
 }
